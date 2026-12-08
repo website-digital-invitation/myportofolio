@@ -584,8 +584,7 @@
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* RESPONSIVE DESIGN (HP & TABLET) */
-/* Sembunyikan tombol garis tiga saat layar lebar */
+      /* Sembunyikan tombol garis tiga saat layar lebar */
         .hamburger-btn {
             display: none;
             background: none;
@@ -637,7 +636,22 @@
                 margin-top: 4px;
             }
 
-            /* Biarkan kode .hero-container dan seterusnya di bawah ini tetap seperti aslinya */
+            /* TAMPILAN GAMBAR DI ATAS & TEKS DI BAWAH */
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 20px;
+            }
+            .hero-section {
+                min-height: auto;
+            }
+            .hero h1, .hero-content h1 { font-size: 2.1rem; }
+            .education, .hero-btns { justify-content: center; }
+            .profile-card-animated {
+                width: 200px;
+                height: 240px;
+            }
+        }
         }
         /* Container Utama Menutupi Seluruh Layar (Fullscreen) */
 .full-demo-container {
