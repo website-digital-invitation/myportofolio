@@ -585,22 +585,59 @@
         }
 
         /* RESPONSIVE DESIGN (HP & TABLET) */
+/* Sembunyikan tombol garis tiga saat layar lebar */
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-glow);
+            color: var(--text-white);
+            font-size: 1.25rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE DESIGN (HP & TABLET) */
         @media (max-width: 850px) {
-            header nav { display: none; }
-            .hero-container {
-                flex-direction: column-reverse;
+            .hamburger-btn { display: block; }
+            
+            header nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 68px;
+                right: 8%;
+                width: 210px;
+                background: rgba(15, 23, 42, 0.96);
+                backdrop-filter: blur(16px);
+                border: 1px solid var(--border-glow);
+                border-radius: 16px;
+                padding: 14px;
+                gap: 8px;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+                text-align: left;
+            }
+            
+            header nav.muncul { display: flex; }
+            
+            header nav a { 
+                margin-left: 0; 
+                padding: 9px 14px; 
+                border-radius: 10px;
+                display: block;
+                width: 100%;
+            }
+            
+            header nav a:hover {
+                background: rgba(56, 189, 248, 0.12);
+            }
+            
+            header nav .btn-nav {
                 text-align: center;
-                padding-top: 20px;
+                margin-top: 4px;
             }
-            .hero-section {
-                min-height: auto;
-            }
-            .hero h1 { font-size: 2.1rem; }
-            .education, .hero-btns { justify-content: center; }
-            .profile-card-animated {
-                width: 200px;
-                height: 240px;
-            }
+
+            /* Biarkan kode .hero-container dan seterusnya di bawah ini tetap seperti aslinya */
         }
         /* Container Utama Menutupi Seluruh Layar (Fullscreen) */
 .full-demo-container {
@@ -666,20 +703,27 @@
     <div class="bg-glow-2"></div>
 
     <!-- NAVBAR WITH LOGO -->
-    <header>
+<header>
         <div class="logo-container">
             <img src="logo.png" alt="Logo" class="logo-img">
             <div class="logo">SyahDesign<span>.</span></div>
         </div>
-        <nav>
-            <a href="#hero">Beranda</a>
-            <a href="#proyek-undangan">Undangan Digital</a>
-            <a href="#proyek-desain">Desain Grafis</a>
-            <a href="#skills">Keahlian</a>
-            <a href="#contact" class="btn-nav">Kontak</a>
+
+        <!-- TAMBAHKAN TOMBOL INI -->
+        <button type="button" class="hamburger-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- TAMBAHKAN id="navMenu" & onclick="tutupMenu()" -->
+        <nav id="navMenu">
+            <a href="#hero" onclick="tutupMenu()">Beranda</a>
+            <a href="#proyek-undangan" onclick="tutupMenu()">Undangan Digital</a>
+            <a href="#proyek-desain" onclick="tutupMenu()">Desain Grafis</a>
+            <a href="#skills" onclick="tutupMenu()">Keahlian</a>
+            <a href="#contact" class="btn-nav" onclick="tutupMenu()">Kontak</a>
         </nav>
     </header>
-
+    
     <!-- 1. HERO SECTION (FIT 1 LAYAR DENGAN TEKS BERJALAN DI BAWAHNYA) -->
     <section id="hero" class="hero-section" style="padding: 0;">
         <div class="hero-container">
@@ -1025,6 +1069,32 @@ function tutupDemoFull() {
     // 3. Hidupkan kembali scroll web portofolio
     document.body.style.overflow = 'auto';
 }
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('muncul');
+        }
+
+        function tutupMenu() {
+            document.getElementById('navMenu').classList.remove('muncul');
+        }
+
+        // Otomatis tutup saat klik sembarang tempat di luar menu
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const hamburgerBtn = document.querySelector('.hamburger-btn');
+            if (navMenu && hamburgerBtn) {
+                if (!navMenu.contains(event.target) && !hamburgerBtn.contains(event.target)) {
+                    tutupMenu();
+                }
+            }
+        });
+
+        // Otomatis tutup saat halaman digulir (scroll)
+        window.addEventListener('scroll', function() {
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu && navMenu.classList.contains('muncul')) {
+                tutupMenu();
+            }
+        });
 </script>
 </body>
 </html>
